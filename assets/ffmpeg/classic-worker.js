@@ -1,5 +1,5 @@
 /**
- * Classic Worker：用 importScripts 加载 UMD ffmpeg-core（扩展内 module Worker + import() 不可靠）。
+ * Classic Worker: loads UMD ffmpeg-core via importScripts.
  */
 /* eslint-disable no-undef */
 "use strict";
@@ -26,7 +26,7 @@ var FFMessageType = {
 function installCoreFactory(coreURL, wasmURL, workerURL, coreScript) {
   if (coreScript) {
     try {
-      // 主线程 fetch 后注入（importScripts 对扩展 URL 失败时的回退）
+      // Fallback: inject core script fetched by main thread when importScripts fails
       // eslint-disable-next-line no-eval
       eval(coreScript);
     } catch (e) {
@@ -40,7 +40,7 @@ function installCoreFactory(coreURL, wasmURL, workerURL, coreScript) {
     }
     if (String(coreURL).indexOf("blob:") === 0) {
       throw new Error(
-        "failed to import ffmpeg-core.js: Worker 不支持 blob URL，请更新扩展并重载"
+        "failed to import ffmpeg-core.js: Worker does not support blob URLs, please update and reload the extension"
       );
     }
     try {
